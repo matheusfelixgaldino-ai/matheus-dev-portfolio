@@ -3,39 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#080D18" />
+    <meta name="theme-color" content="#03082B" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content="Portfólio de Matheus Galdino, estudante de Ciência da Computação e desenvolvedor web: Grana.app, QueroFree, jogo no Roblox e chocadeira automática." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Matheus Galdino, portfólio" />
+    <meta property="og:description" content="Estudante de Ciência da Computação e desenvolvedor web. Conheça meus projetos e fale comigo." />
+    <meta property="og:locale" content="pt_BR" />
+    <title>Matheus Galdino | Desenvolvedor web</title>
     <script>
+      // Antes do primeiro desenho: aplica o tema salvo e decide se a abertura vai tocar.
       (() => {
-        const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-        let theme = systemTheme
-
-        try {
-          const savedTheme = window.localStorage.getItem('matheus-dev-theme')
-          if (savedTheme === 'light' || savedTheme === 'dark') theme = savedTheme
-        } catch {
-          // Usa a preferência do sistema quando o navegador bloquear o localStorage.
-        }
-
-        document.documentElement.dataset.theme = theme
-        document.querySelector('meta[name="theme-color"]')?.setAttribute(
-          'content',
-          theme === 'dark' ? '#080D18' : '#F8FAFC',
-        )
+        const h = document.documentElement
+        try { h.dataset.theme = localStorage.getItem('tema') === 'dark' ? 'dark' : 'light' } catch { h.dataset.theme = 'light' }
+        if (location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        h.classList.add('abrindo')
+        // Se o 3D não carregar, o site não pode ficar preso atrás da abertura.
+        setTimeout(() => { if (!window.aberturaViva) h.classList.add('entrou', 'pronto') }, 6000)
       })()
     </script>
-    <meta
-      name="description"
-      content="Conheça Matheus Felix Galdino, estudante de Ciência da Computação no 2º semestre e desenvolvedor Full Stack em formação."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Matheus Felix Galdino | Matheus.dev" />
-    <meta
-      property="og:description"
-      content="Estudante de Ciência da Computação no 2º semestre, aprendendo desenvolvimento web e buscando a primeira oportunidade de estágio em software."
-    />
-    <meta property="og:locale" content="pt_BR" />
-    <title>Matheus Felix Galdino | Desenvolvedor Full Stack em formação</title>
   </head>
   <body>
     <div id="root"></div>

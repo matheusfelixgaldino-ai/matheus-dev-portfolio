@@ -1,69 +1,31 @@
-import { useEffect, useState } from 'react'
+import Intro from './components/Intro.jsx'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
 import About from './components/About.jsx'
-import Skills from './components/Skills.jsx'
+import Grana from './components/Grana.jsx'
+import Projects from './components/Projects.jsx'
+import Technologies from './components/Technologies.jsx'
+import Marquee from './components/Marquee.jsx'
 import Contact from './components/Contact.jsx'
-import Footer from './components/Footer.jsx'
+import useScrollEffects from './effects/useScrollEffects.js'
 
 export default function App() {
-  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'dark')
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    document.querySelector('meta[name="theme-color"]')?.setAttribute(
-      'content',
-      theme === 'dark' ? '#080D18' : '#F8FAFC',
-    )
-  }, [theme])
-
-  useEffect(() => {
-    const targets = document.querySelectorAll('[data-reveal]')
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-      targets.forEach((target) => target.classList.add('is-visible'))
-      return undefined
-    }
-
-    document.documentElement.classList.add('motion-ready')
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible')
-          observer.unobserve(entry.target)
-        }
-      })
-    }, { threshold: 0.12 })
-
-    targets.forEach((target) => observer.observe(target))
-    return () => {
-      observer.disconnect()
-      document.documentElement.classList.remove('motion-ready')
-    }
-  }, [])
-
-  function toggleTheme() {
-    const nextTheme = theme === 'dark' ? 'light' : 'dark'
-    setTheme(nextTheme)
-    try {
-      window.localStorage.setItem('matheus-dev-theme', nextTheme)
-    } catch {
-      // O tema continua alternando mesmo se o navegador bloquear o localStorage.
-    }
-  }
+  useScrollEffects()
 
   return (
     <>
-      <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
-      <Header theme={theme} onToggleTheme={toggleTheme} />
-      <main id="conteudo">
+      <Intro />
+      <a className="skip" href="#projetos">Pular para os projetos</a>
+      <Header />
+      <main>
         <Hero />
         <About />
-        <Skills />
+        <Grana />
+        <Projects />
+        <Technologies />
+        <Marquee />
         <Contact />
       </main>
-      <Footer />
     </>
   )
 }
